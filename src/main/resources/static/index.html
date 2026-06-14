@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE - Sistema de Gestión de Bodegas (CRUD)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <nav class="bg-slate-800 text-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-bold text-xl tracking-wide flex items-center gap-2">📦 CRUD Inventario</span>
+            <div class="flex space-x-2">
+                <button onclick="cambiarPestana('bodegueros')" class="px-4 py-2 rounded hover:bg-slate-700 transition font-medium">Bodegueros</button>
+                <button onclick="cambiarPestana('proveedores')" class="px-4 py-2 rounded hover:bg-slate-700 transition font-medium">Proveedores</button>
+                <button onclick="cambiarPestana('bodegas')" class="px-4 py-2 rounded hover:bg-slate-700 transition font-medium">Bodegas</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        
+        <section id="sec-bodegueros" class="pestana-contenido">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h2 id="titulo-form-b" class="text-lg font-bold mb-4 text-slate-700 border-b pb-2">Registrar Bodeguero</h2>
+                    <form id="form-bodeguero" onsubmit="guardarBodeguero(event)" class="space-y-4">
+                        <input type="hidden" id="b-id"> <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Nombre</label>
+                            <input type="text" id="b-nombre" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Apellido</label>
+                            <input type="text" id="b-apellido" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Estado</label>
+                            <select id="b-estado" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="w-full bg-emerald-600 text-white p-2.5 rounded-lg font-bold hover:bg-emerald-700 transition shadow-sm">Guardar</button>
+                            <button type="button" onclick="cancelarEdicionB()" id="btn-cancelar-b" class="hidden w-full bg-gray-500 text-white p-2.5 rounded-lg font-bold hover:bg-gray-600 transition">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+                    <h2 class="text-lg font-bold mb-4 text-slate-700">Listado General</h2>
+                    <table class="min-w-full divide-y divide-gray-200 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600 tracking-wider">
+                                <th class="px-6 py-3 border-b">ID</th>
+                                <th class="px-6 py-3 border-b">Nombre Completo</th>
+                                <th class="px-6 py-3 border-b">Estado</th>
+                                <th class="px-6 py-3 border-b text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-bodegueros" class="divide-y divide-gray-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-proveedores" class="pestana-contenido hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h2 id="titulo-form-p" class="text-lg font-bold mb-4 text-slate-700 border-b pb-2">Registrar Proveedor</h2>
+                    <form id="form-proveedor" onsubmit="guardarProveedor(event)" class="space-y-4">
+                        <input type="hidden" id="p-id">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">RUC</label>
+                            <input type="text" id="p-ruc" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Nombre Comercial</label>
+                            <input type="text" id="p-nombre" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Representante Legal</label>
+                            <input type="text" id="p-representante" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500">Crédito ($)</label>
+                                <input type="number" id="p-credito" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500">Teléfono</label>
+                                <input type="number" id="p-telefono" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Dirección</label>
+                            <input type="text" id="p-direccion" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Estado</label>
+                            <select id="p-estado" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="w-full bg-emerald-600 text-white p-2.5 rounded-lg font-bold hover:bg-emerald-700 transition">Guardar</button>
+                            <button type="button" onclick="cancelarEdicionP()" id="btn-cancelar-p" class="hidden w-full bg-gray-500 text-white p-2.5 rounded-lg font-bold hover:bg-gray-600 transition">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+                    <h2 class="text-lg font-bold mb-4 text-slate-700">Listado General</h2>
+                    <table class="min-w-full divide-y divide-gray-200 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600 tracking-wider">
+                                <th class="px-6 py-3 border-b">RUC</th>
+                                <th class="px-6 py-3 border-b">Compañía</th>
+                                <th class="px-6 py-3 border-b">Representante</th>
+                                <th class="px-6 py-3 border-b">Crédito</th>
+                                <th class="px-6 py-3 border-b text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-proveedores" class="divide-y divide-gray-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-bodegas" class="pestana-contenido hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h2 id="titulo-form-bo" class="text-lg font-bold mb-4 text-slate-700 border-b pb-2">Registrar Bodega</h2>
+                    <form id="form-bodega" onsubmit="guardarBodega(event)" class="space-y-4">
+                        <input type="hidden" id="bo-id">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Nombre de la Bodega</label>
+                            <input type="text" id="bo-nombre" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Ubicación</label>
+                            <input type="text" id="bo-ubicacion" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Asignar Bodeguero</label>
+                            <select id="bo-bodeguero" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Asignar Proveedor</label>
+                            <select id="bo-proveedor" required class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Estado</label>
+                            <select id="bo-estado" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="w-full bg-emerald-600 text-white p-2.5 rounded-lg font-bold hover:bg-emerald-700 transition">Guardar</button>
+                            <button type="button" onclick="cancelarEdicionBo()" id="btn-cancelar-bo" class="hidden w-full bg-gray-500 text-white p-2.5 rounded-lg font-bold hover:bg-gray-600 transition">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+                    <h2 class="text-lg font-bold mb-4 text-slate-700">Listado General</h2>
+                    <table class="min-w-full divide-y divide-gray-200 border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600 tracking-wider">
+                                <th class="px-6 py-3 border-b">Bodega</th>
+                                <th class="px-6 py-3 border-b">Ubicación</th>
+                                <th class="px-6 py-3 border-b">Bodeguero</th>
+                                <th class="px-6 py-3 border-b">Proveedor</th>
+                                <th class="px-6 py-3 border-b text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-bodegas" class="divide-y divide-gray-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
